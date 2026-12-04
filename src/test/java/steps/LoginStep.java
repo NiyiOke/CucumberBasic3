@@ -46,25 +46,24 @@ public class LoginStep {
     }
 
 
-    @And("^I enter the \"([^\"]*)\" and \"([^\"]*)\"$")
-    public void iEnterTheAnd(String username, String Password) throws Throwable {
+    @And("^I enter the configured test account credentials$")
+    public void enterTestCredentials() throws Throwable {
         driver.findElement(By.name("acct")).click();
         driver.findElement(By.name("acct")).clear();
-        driver.findElement(By.name("acct")).sendKeys("Neotest1");
+        driver.findElement(By.name("acct")).sendKeys(requiredSetting("HN_TEST_USERNAME"));
         driver.findElement(By.name("pw")).click();
         driver.findElement(By.name("pw")).clear();
-        driver.findElement(By.name("pw")).sendKeys("password");
+        driver.findElement(By.name("pw")).sendKeys(requiredSetting("HN_TEST_PASSWORD"));
         driver.findElement(By.xpath("(.//*[normalize-space(text()) and normalize-space(.)='password:'])[1]/following::input[2]")).click();
         driver.findElement(By.id("me")).click();
-        System.out.println("This step enter the Username and Password on the Login page" + username + Password);
 
     }
 
-    @And("^The I should be able to update my \"([^\"]*)\"$")
-    public void theIShouldBeAbleToUpdateMy(String arg0) throws Throwable {
+    @And("^I update my profile email from the test configuration$")
+    public void updateProfileEmail() throws Throwable {
         driver.findElement(By.name("uemail")).click();
         driver.findElement(By.name("uemail")).clear();
-        driver.findElement(By.name("uemail")).sendKeys("neo_1@hotmail.com");
+        driver.findElement(By.name("uemail")).sendKeys(requiredSetting("HN_TEST_EMAIL"));
         driver.findElement(By.xpath("(.//*[normalize-space(text()) and normalize-space(.)='(shared)'])[1]/following::input[1]")).click();
         driver.findElement(By.linkText("Hacker News")).click();
     }
@@ -75,16 +74,15 @@ public class LoginStep {
 
     }
 
-    @When("^I can enter a new \"([^\"]*)\" and \"([^\"]*)\"$")
-    public void iCanEnterANewAnd(String username, String Password) throws Throwable {
+    @When("^I enter the configured signup credentials$")
+    public void enterSignupCredentials() throws Throwable {
         driver.findElement(By.xpath("(.//*[normalize-space(text()) and normalize-space(.)='password:'])[2]/following::input[2]")).click();
         driver.findElement(By.name("acct")).click();
         driver.findElement(By.name("acct")).clear();
-        driver.findElement(By.name("acct")).sendKeys("Neotest2");
+        driver.findElement(By.name("acct")).sendKeys(requiredSetting("HN_SIGNUP_USERNAME"));
         driver.findElement(By.name("pw")).click();
         driver.findElement(By.name("pw")).clear();
-        driver.findElement(By.name("pw")).sendKeys("password");
-        System.out.println("This step enter the Username and Password on the Login page" + username + Password);
+        driver.findElement(By.name("pw")).sendKeys(requiredSetting("HN_SIGNUP_PASSWORD"));
     }
 
     @And("^clicks the create account button$")
@@ -148,6 +146,14 @@ public class LoginStep {
     public void selectMyDelay() {
         driver.findElement(By.name("delay")).clear();
         driver.findElement(By.name("delay")).sendKeys("2");
+    }
+
+    private static String requiredSetting(String name) {
+        String value = System.getenv(name);
+        if (value == null || value.isEmpty()) {
+            throw new IllegalStateException("Set " + name + " to run this scenario.");
+        }
+        return value;
     }
 
     private boolean isElementPresent(By by) {

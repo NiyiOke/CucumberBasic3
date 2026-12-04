@@ -4,3 +4,8 @@ created Login.feature
 and Updatingmyinfo.feature
 
 Created a TestRunner. java incase you would like to run the test Via the method. you can you the @test tag to run the test.
+
+Set HN_TEST_USERNAME, HN_TEST_PASSWORD, and HN_TEST_EMAIL in the environment
+before running the login and profile scenarios. The profile scenario changes
+the account's email. Use an account intended for testing. For a scenario that
+creates an account, set HN_SIGNUP_USERNAME and HN_SIGNUP_PASSWORD.
